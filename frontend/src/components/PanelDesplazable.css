@@ -105,3 +105,29 @@
     transform: translate(-50%, -4px);
   }
 }
+
+/* ---------- Celular: un solo desplazamiento, el de la página ----------
+   En pantallas angostas el panel NO se desplaza por separado: crece con todo
+   su contenido y se usa el desplazamiento normal del teléfono. Sin esto, el
+   panel (overflow-y: auto con overscroll-behavior: contain) atrapa el gesto
+   aunque no tenga nada que desplazar, y la página solo baja arrastrando
+   desde el margen de la pantalla. Es el mismo ajuste que ya usa el panel
+   del Chipset en pantallas angostas. */
+@media (max-width: 900px) {
+  .panel-desplazable {
+    overflow-y: visible; /* deja de ser un contenedor de desplazamiento */
+    overscroll-behavior: auto; /* el gesto pasa a la página */
+    scrollbar-gutter: auto;
+    padding-right: 0;
+  }
+
+  /* Sin panel interno no hacen falta las sombras ni el aviso flotante */
+  .panel-desplazable-envoltura::before,
+  .panel-desplazable-envoltura::after {
+    display: none;
+  }
+
+  .desliza-mas {
+    display: none;
+  }
+}
