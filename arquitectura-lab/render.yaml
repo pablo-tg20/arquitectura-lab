@@ -1,0 +1,38 @@
+# render.yaml: despliegue en Render (Blueprint) — dos servicios gratuitos que salen de este mismo repositorio
+# 1) arquitectura-lab-api: el backend FastAPI (carpeta backend/)
+# 2) arquitectura-lab: la página React + Vite ya compilada (carpeta frontend/)
+# Si Render te asigna otra URL (por ejemplo, porque el nombre ya estaba ocupado), cambia
+# VITE_API_URL y ORIGENES_PERMITIDOS en el panel de Render y vuelve a desplegar.
+
+services:
+  # ---------- Backend (Python) ----------
+  - type: web
+    name: arquitectura-lab-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ORIGENES_PERMITIDOS # URL de la página (sin "/" al final)
+        value: https://arquitectura-lab.onrender.com
+
+  # ---------- Frontend (sitio estático) ----------
+  - type: web
+    name: arquitectura-lab
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_API_URL # URL del backend (sin "/" al final)
+        value: https://arquitectura-lab-api.onrender.com
+    routes:
+      - type: rewrite # cualquier ruta muestra la app
+        source: /*
+        destination: /index.html

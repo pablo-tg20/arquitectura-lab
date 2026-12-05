@@ -1,0 +1,181 @@
+/* ModelosMemoria.css: dibujos animados de Von Neumann y Harvard */
+
+.modelos {
+  display: grid;
+  gap: 10px;
+}
+
+.modelos-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.modelo {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid var(--borde);
+  opacity: 0.75;
+  transition: opacity var(--dur-media), border-color var(--dur-media);
+}
+
+.modelo.elegido {
+  opacity: 1;
+  border-color: var(--acento);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--acento) 18%, transparent);
+}
+
+.modelo-tuyo {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+}
+
+.modelo svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.modelo figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+}
+
+.modelo figcaption strong {
+  color: var(--tinta);
+  font-size: 0.98rem;
+}
+
+.mm-cpu {
+  fill: var(--c-procesamiento);
+}
+
+.mm-memoria {
+  fill: color-mix(in srgb, var(--c-memoria) 12%, white);
+  stroke: var(--c-memoria);
+  stroke-width: 2;
+}
+
+.mm-memoria.otra {
+  fill: color-mix(in srgb, var(--c-graficos) 12%, white);
+  stroke: var(--c-graficos);
+}
+
+.mm-texto {
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--tinta);
+}
+
+.mm-texto.blanco {
+  fill: #fff;
+  font-size: 15px;
+}
+
+.mm-bus {
+  stroke: #d8d2e0;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Puntos que viajan de la memoria al CPU */
+.mm-dato {
+  transform: translate(190px, var(--y));
+  animation: mm-viaje 1.6s ease-in-out infinite;
+}
+
+.mm-dato.instr {
+  fill: var(--c-memoria);
+}
+
+.mm-dato.datos {
+  fill: var(--c-graficos);
+}
+
+@keyframes mm-viaje {
+  0% {
+    transform: translate(188px, var(--y));
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(92px, var(--y));
+    opacity: 0;
+  }
+}
+
+/* En Von Neumann los dos puntos se turnan: uno viaja mientras el otro espera */
+.mm-dato.turno1,
+.mm-dato.turno2 {
+  animation: mm-turno 3.2s ease-in-out infinite;
+}
+
+.mm-dato.turno2 {
+  animation-delay: -1.6s;
+}
+
+@keyframes mm-turno {
+  0% {
+    transform: translate(188px, var(--y));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(92px, var(--y));
+    opacity: 0;
+  }
+  100% {
+    transform: translate(92px, var(--y));
+    opacity: 0;
+  }
+}
+
+/* Sin animaciones: los puntos se quedan quietos a la mitad del bus */
+@media (prefers-reduced-motion: reduce) {
+  .mm-dato {
+    animation: none !important;
+    opacity: 1;
+    transform: translate(140px, var(--y));
+  }
+
+  .mm-dato.turno2 {
+    opacity: 0;
+  }
+}
+
+.mm-punto {
+  font-style: normal;
+}
+
+.mm-punto.instr {
+  color: var(--c-memoria);
+}
+
+.mm-punto.datos {
+  color: var(--c-graficos);
+}

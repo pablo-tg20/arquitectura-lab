@@ -1,0 +1,14 @@
+{
+  // Extensiones que VS Code sugiere instalar al abrir el proyecto
+  "recommendations": [
+    "ms-python.python", // soporte de Python
+    "ms-python.vscode-pylance", // autocompletado de Python
+    "ms-python.debugpy", // depurador de Python
+    "dbaeumer.vscode-eslint", // revisión de JavaScript
+    "esbenp.prettier-vscode", // formato automático del código
+    "dsznajder.es7-react-js-snippets", // atajos para escribir componentes de React
+    "usernamehw.errorlens" // muestra los errores en la misma línea
+  ],
+  // Live Server no sirve aquí porque Vite ya levanta su propio servidor
+  "unwantedRecommendations": ["ritwickdey.liveserver"]
+}

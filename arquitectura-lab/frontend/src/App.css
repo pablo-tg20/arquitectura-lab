@@ -1,0 +1,278 @@
+/* App.css: color de cada etapa, fondo decorativo, escenario y transiciones entre etapas */
+
+/* Cada etapa tiene dos colores propios (acento y acento-2) para que la app no se vea de un solo tono */
+.app[data-etapa='inicio'] {
+  /* violeta + naranja */
+  --acento: #6d28d9;
+  --acento-fuerte: #4c1d95;
+  --acento-suave: #f1eaff;
+  --acento-2: #f97316;
+}
+
+.app[data-etapa='componentes'] {
+  /* fucsia + ámbar */
+  --acento: #c026d3;
+  --acento-fuerte: #86198f;
+  --acento-suave: #fce8ff;
+  --acento-2: #f59e0b;
+}
+
+.app[data-etapa='chipset'] {
+  /* coral + ámbar */
+  --acento: #e11d48;
+  --acento-fuerte: #9f1239;
+  --acento-suave: #ffe8ec;
+  --acento-2: #f59e0b;
+}
+
+.app[data-etapa='aplicaciones'] {
+  /* naranja + rosa */
+  --acento: #ea580c;
+  --acento-fuerte: #9a3412;
+  --acento-suave: #fff0e4;
+  --acento-2: #db2777;
+}
+
+.app[data-etapa='ambientes'] {
+  /* verde + amarillo */
+  --acento: #16a34a;
+  --acento-fuerte: #166534;
+  --acento-suave: #e4f7ea;
+  --acento-2: #eab308;
+}
+
+.app[data-etapa='evaluacion'] {
+  /* turquesa + coral */
+  --acento: #0d9488;
+  --acento-fuerte: #115e59;
+  --acento-suave: #ddf5f1;
+  --acento-2: #f43f5e;
+}
+
+.app[data-etapa='resultado'] {
+  /* violeta + ámbar */
+  --acento: #7c3aed;
+  --acento-fuerte: #5b21b6;
+  --acento-suave: #f3ecff;
+  --acento-2: #f59e0b;
+}
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+/* ---------- Fondo con manchas de color que flotan lento ---------- */
+.fondo-decorativo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fondo-decorativo span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  transition: background-color 1.2s ease;
+  animation: flotar 22s ease-in-out infinite alternate;
+}
+
+.fondo-decorativo span:nth-child(1) {
+  width: 46vmax;
+  height: 46vmax;
+  top: -18vmax;
+  right: -12vmax;
+  background: color-mix(in srgb, var(--acento) 30%, white);
+}
+
+.fondo-decorativo span:nth-child(2) {
+  width: 36vmax;
+  height: 36vmax;
+  bottom: -16vmax;
+  left: -10vmax;
+  background: color-mix(in srgb, var(--acento-2) 30%, white);
+  animation-duration: 28s;
+}
+
+.fondo-decorativo span:nth-child(3) {
+  width: 26vmax;
+  height: 26vmax;
+  top: 35%;
+  left: 40%;
+  background: #ffe7a8;
+  opacity: 0.45;
+  animation-duration: 34s;
+}
+
+@keyframes flotar {
+  to {
+    transform: translate(4vmax, 3vmax) scale(1.08);
+  }
+}
+
+/* ---------- Escenario donde se muestra la etapa ---------- */
+/* Cuerpo: barra lateral de módulos + contenido de la etapa */
+.cuerpo {
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(240px, 16vw, 300px) minmax(0, 1fr);
+  width: 100%;
+}
+
+@media (max-width: 999px) {
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.escenario {
+  min-width: 0;
+  width: 100%;
+  max-width: 1640px; /* casi todo el ancho; solo se limita en monitores muy grandes */
+  margin: 0 auto;
+  padding: 18px clamp(16px, 3vw, 48px) 40px clamp(16px, 2vw, 32px);
+  perspective: 1600px; /* da profundidad al giro de las transiciones */
+}
+
+.etapa {
+  transform-origin: 50% 0;
+  will-change: transform, opacity;
+}
+
+/* Entrada hacia adelante: llega desde la derecha, girando un poco y con desenfoque */
+.entra-adelante {
+  animation: entra-adelante var(--dur-lenta) var(--curva-salida) both;
+}
+
+.entra-atras {
+  animation: entra-atras var(--dur-lenta) var(--curva-salida) both;
+}
+
+.sale-adelante {
+  animation: sale-adelante 260ms var(--curva-entrada) both;
+}
+
+.sale-atras {
+  animation: sale-atras 260ms var(--curva-entrada) both;
+}
+
+@keyframes entra-adelante {
+  from {
+    opacity: 0;
+    transform: translateX(70px) rotateY(-9deg) scale(0.96);
+    filter: blur(6px);
+  }
+}
+
+@keyframes entra-atras {
+  from {
+    opacity: 0;
+    transform: translateX(-70px) rotateY(9deg) scale(0.96);
+    filter: blur(6px);
+  }
+}
+
+@keyframes sale-adelante {
+  to {
+    opacity: 0;
+    transform: translateX(-50px) rotateY(7deg) scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+@keyframes sale-atras {
+  to {
+    opacity: 0;
+    transform: translateX(50px) rotateY(-7deg) scale(0.96);
+    filter: blur(4px);
+  }
+}
+
+/* ---------- Utilidades de acomodo ---------- */
+.columna {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* evita que un hijo ancho (como el diagrama) desborde en celular */
+  gap: 18px;
+}
+
+.rejilla-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.rejilla-lateral {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.fila-separada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pegajoso {
+  position: sticky;
+  top: 86px;
+}
+
+@media (max-width: 900px) {
+  .rejilla-2,
+  .rejilla-lateral {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pegajoso {
+    position: static;
+  }
+}
+
+/* ---------- Impresión del reporte final ---------- */
+@media print {
+  .encabezado,
+  .progreso,
+  .navegacion,
+  .fondo-decorativo,
+  .no-imprimir {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .escenario {
+    padding: 0;
+    max-width: none;
+  }
+
+  .tarjeta {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.ancla { scroll-margin-top: 84px; }

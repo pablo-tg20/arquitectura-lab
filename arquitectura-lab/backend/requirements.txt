@@ -1,0 +1,6 @@
+# Librerías del backend (se instalan con: pip install -r requirements.txt)
+fastapi==0.162.5
+# Servidor que ejecuta la app de FastAPI
+uvicorn[standard]==0.54.0
+# Validación de los datos que llegan al servidor
+pydantic==2.14.3

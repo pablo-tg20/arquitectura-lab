@@ -1,0 +1,84 @@
+/* Confirmacion.css: ventana de confirmación con fondo difuminado */
+
+.confirmacion-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(34, 29, 46, 0.35);
+  backdrop-filter: blur(6px);
+  animation: fondo-aparece 0.25s ease both;
+}
+
+@keyframes fondo-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+.confirmacion {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(440px, 100%);
+  padding: 28px 24px 22px;
+  border-radius: 24px;
+  text-align: center;
+  background: #fff;
+  box-shadow: var(--sombra-alta);
+  animation: confirmacion-entra 0.45s var(--curva-rebote) both;
+}
+
+@keyframes confirmacion-entra {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+}
+
+.confirmacion h2 {
+  font-size: 1.25rem;
+}
+
+.confirmacion p {
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.confirmacion-icono {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--error), #f59e0b);
+  animation: girar-una-vez 0.8s 0.15s var(--curva-salida) both;
+}
+
+@keyframes girar-una-vez {
+  from {
+    transform: rotate(-200deg) scale(0.6);
+  }
+}
+
+.confirmacion-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* Botón para acciones que borran información (también lo usa el reporte) */
+.boton-peligro {
+  color: #fff;
+  background: linear-gradient(120deg, #be123c, var(--error));
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.3);
+}
+
+.boton-peligro:hover {
+  transform: translateY(-2px);
+}

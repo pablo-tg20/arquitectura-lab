@@ -1,0 +1,204 @@
+/* TarjetaMadre.css: dibujo de la tarjeta madre con piezas seleccionables */
+
+.tarjeta-madre {
+  margin: 0 0 18px;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #f7fbff, #f1faf6);
+  border: 1px solid var(--borde);
+}
+
+.tarjeta-madre svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--fuente-texto);
+}
+
+/* Placa verde clara con borde */
+.tm-placa {
+  fill: #e5f5ee;
+  stroke: #b7dccb;
+  stroke-width: 2;
+  transition: stroke var(--dur-media), fill var(--dur-media);
+}
+
+.tm-placa-etiqueta {
+  fill: #4f8571;
+  font-size: 12px;
+}
+
+.tm-decoracion rect,
+.tm-decoracion circle {
+  fill: #d3ebe0;
+  stroke: #b7dccb;
+  stroke-width: 1.5;
+}
+
+.tm-decoracion text {
+  font-size: 9px;
+  font-weight: 700;
+  fill: #6f9a89;
+}
+
+/* Pistas de cobre: se vuelven un flujo animado al conectar con la pieza elegida */
+.tm-pista {
+  fill: none;
+  stroke: #c4e2d5;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: stroke var(--dur-media), stroke-width var(--dur-media);
+}
+
+.tm-pista.activa {
+  stroke: var(--acento);
+  stroke-width: 4;
+  stroke-dasharray: 8 6;
+  animation: tm-flujo 0.7s linear infinite;
+}
+
+@keyframes tm-flujo {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+/* Piezas */
+.tm-pieza {
+  cursor: pointer;
+  outline: none;
+  transition: opacity var(--dur-media);
+}
+
+.tm-forma {
+  fill: color-mix(in srgb, var(--color) 10%, white);
+  stroke: color-mix(in srgb, var(--color) 55%, white);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill var(--dur-media), stroke var(--dur-media), transform var(--dur-media) var(--curva-rebote);
+}
+
+.tm-forma.interna {
+  fill: color-mix(in srgb, var(--color) 18%, white);
+}
+
+.tm-etiqueta {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--tinta);
+  pointer-events: none;
+}
+
+.tm-pieza:hover .tm-forma,
+.tm-pieza:focus-visible .tm-forma {
+  stroke: var(--color);
+  transform: scale(1.05);
+}
+
+.tm-pieza:focus-visible .tm-forma,
+.tm-pieza:focus-visible .tm-placa {
+  stroke-width: 3.5;
+}
+
+/* Componentes relacionados con la pieza elegida: borde punteado */
+.tm-pieza.relacionada .tm-forma {
+  stroke: var(--color);
+  stroke-dasharray: 5 4;
+  stroke-width: 2.5;
+}
+
+.tm-pieza.elegida .tm-forma {
+  fill: color-mix(in srgb, var(--color) 28%, white);
+  stroke: var(--color);
+  stroke-width: 3;
+  stroke-dasharray: none;
+  animation: tm-elegida 0.55s var(--curva-rebote);
+}
+
+.tm-pieza.elegida .tm-etiqueta {
+  fill: color-mix(in srgb, var(--color) 75%, black);
+}
+
+.tm-pieza.elegida .tm-placa {
+  stroke: var(--color);
+  stroke-width: 3;
+  fill: color-mix(in srgb, var(--color) 8%, #e5f5ee);
+}
+
+@keyframes tm-elegida {
+  40% {
+    transform: scale(1.1);
+  }
+}
+
+/* Al buscar o filtrar, las piezas que no coinciden se atenúan */
+.tm-pieza.apagada {
+  opacity: 0.28;
+}
+
+/* Punto de "ya consultada" */
+.tm-visto {
+  fill: var(--exito);
+  stroke: #fff;
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aparecer-pop 0.45s var(--curva-rebote) both;
+}
+
+/* Leyenda */
+.tarjeta-madre figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0 6px 4px;
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.tarjeta-madre figcaption span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tarjeta-madre figcaption i {
+  display: inline-block;
+}
+
+.tm-muestra-visto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--exito);
+}
+
+.tm-muestra-pista {
+  width: 18px;
+  height: 0;
+  border-top: 3px dashed var(--acento);
+}
+
+.tm-muestra-relacion {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  border: 2px dashed var(--tinta-tenue);
+}
+
+.tm-limpiar {
+  margin-left: auto;
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+}
+
+.tm-indicacion {
+  margin-left: auto;
+  color: var(--tinta-tenue);
+}

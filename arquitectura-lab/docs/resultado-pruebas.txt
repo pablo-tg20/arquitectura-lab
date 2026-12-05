@@ -1,0 +1,30 @@
+[OK]    Búsqueda sin acentos ('cache') encuentra la caché
+[OK]    Filtro por categoría almacenamiento
+[OK]    Categoría inexistente da error
+[OK]    Ficha del CPU incluye relaciones
+[OK]    Arduino se clasifica como Harvard
+[OK]    Jerarquía: RAM 80 veces más lenta que L1
+[OK]    Todas las operaciones usan enlaces existentes
+[OK]    Copiar a USB (moderna): el cuello es USB 3.2
+[OK]    1200 MB por USB 3.2 tardan 1 s
+[OK]    Abrir archivo moderno no pasa por el chipset
+[OK]    Tamaño 0 MB da error
+[OK]    Modo inválido da error
+[OK]    Comparar menos de 3 apps da error
+[OK]    Videojuegos: recurso principal GPU
+[OK]    Recomendación de base de datos usa RAID
+[OK]    Videojuegos con gráficos integrados: cuello en GPU
+[OK]    Ofimática en equipo de gama media: 100 %
+[OK]    Nivel inválido da error
+[OK]    Centro de datos 24 h: RAM ECC y 6 servidores para 1000 usuarios
+[OK]    Comercio: periféricos de punto de venta
+[OK]    Laboratorio con videojuegos sube la GPU
+[OK]    Smartphone no es adecuado para centro de datos
+[OK]    Cantidad 0 da error
+[OK]    Horas inválidas dan error
+[OK]    Las preguntas públicas no revelan la respuesta
+[OK]    Todas correctas = 100 % aprobado
+[OK]    Cuestionario incompleto da error
+[OK]    Cada pregunta indica en qué módulo se aprende (pista)
+
+28 de 28 pruebas aprobadas

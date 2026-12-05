@@ -1,0 +1,237 @@
+/* Evaluacion.css: cuestionario, retroalimentación y calificación */
+
+.cuestionario {
+  display: grid;
+  gap: 18px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.centrado {
+  text-align: center;
+}
+
+/* Puntos de progreso */
+.puntos {
+  display: flex;
+  gap: 6px;
+}
+
+.punto {
+  flex: 1;
+  height: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--fondo-suave);
+  cursor: pointer;
+  transition: background-color var(--dur-media), transform var(--dur-media) var(--curva-rebote);
+}
+
+.punto.actual,
+.punto.seleccionado {
+  box-shadow: inset 0 0 0 2px var(--acento);
+}
+
+.punto.bien {
+  background: var(--exito);
+}
+
+.punto.mal {
+  background: var(--error);
+}
+
+.punto:hover {
+  transform: scaleY(1.4);
+}
+
+/* La pregunta entra girando como una tarjeta */
+.pregunta {
+  display: grid;
+  gap: 16px;
+  animation: voltear-pregunta 0.6s var(--curva-salida) both;
+}
+
+@keyframes voltear-pregunta {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(-18deg) translateY(20px);
+  }
+}
+
+.pregunta h2 {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+}
+
+.respuestas {
+  display: grid;
+  gap: 10px;
+}
+
+/* Pista de dónde repasar */
+.pista .boton-texto {
+  padding-left: 0;
+}
+
+.pista-caja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+  animation: aparecer-abajo var(--dur-media) var(--curva-salida);
+}
+
+.pista-caja p {
+  flex: 1 1 260px;
+  color: var(--tinta);
+  font-size: 0.92rem;
+}
+
+/* En pantallas anchas las opciones se acomodan en dos columnas */
+@media (min-width: 1100px) {
+  .respuestas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .respuesta {
+    min-height: 76px;
+  }
+}
+
+.respuesta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  border-radius: 14px;
+  border: 1.5px solid var(--borde);
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.97rem;
+  transition: transform var(--dur-media) var(--curva-rebote), border-color var(--dur-media), background-color var(--dur-media),
+    opacity var(--dur-media);
+}
+
+.respuesta:hover:not(:disabled) {
+  transform: translateX(6px);
+  border-color: var(--acento);
+}
+
+.respuesta:disabled {
+  cursor: default;
+}
+
+.respuesta-letra {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-weight: 800;
+  color: var(--acento-fuerte);
+  background: var(--acento-suave);
+  transition: background-color var(--dur-media), color var(--dur-media);
+}
+
+.respuesta.correcta {
+  border-color: var(--exito);
+  background: var(--exito-fondo);
+  animation: acierto 0.5s var(--curva-rebote);
+}
+
+.respuesta.correcta .respuesta-letra {
+  background: var(--exito);
+  color: #fff;
+}
+
+.respuesta.incorrecta {
+  border-color: var(--error);
+  background: var(--error-fondo);
+  animation: sacudir 0.45s ease-out;
+}
+
+.respuesta.incorrecta .respuesta-letra {
+  background: var(--error);
+  color: #fff;
+}
+
+.respuesta.apagada {
+  opacity: 0.5;
+}
+
+@keyframes acierto {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- Calificación ---------- */
+.calificacion {
+  display: grid;
+  gap: 22px;
+}
+
+.calificacion-cabeza {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.calificacion-cabeza > div {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.calificacion-cabeza h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+}
+
+.repaso {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.repaso li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: #fff;
+}
+
+.repaso p {
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+  margin-top: 2px;
+}
+
+.repaso-icono {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.repaso .bien .repaso-icono {
+  background: var(--exito);
+}
+
+.repaso .mal .repaso-icono {
+  background: var(--error);
+}

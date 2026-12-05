@@ -1,0 +1,438 @@
+/* Componentes.css: selector de sistema, clasificación, catálogo, ficha técnica y jerarquía de memoria */
+
+/* Letra del sub-paso (A, B, C) */
+.numero-paso {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+}
+
+.etiqueta-mini {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
+}
+
+.opciones-sistemas {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+
+/* ---------- Clasificación ---------- */
+.clasificacion {
+  margin-top: 18px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(140deg, var(--acento-suave), #fff 70%);
+  border: 1px solid color-mix(in srgb, var(--acento) 25%, var(--borde));
+  display: grid;
+  gap: 14px;
+  animation: desplegar 0.6s var(--curva-salida) both;
+  transform-origin: top;
+}
+
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-12deg) translateY(-10px);
+  }
+}
+
+.clasificacion-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--acento-fuerte);
+}
+
+.clasificacion-cabeza h3 {
+  color: var(--tinta);
+  font-size: 1.2rem;
+}
+
+.clasificacion-tabla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.clasificacion-tabla div {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--borde);
+}
+
+.clasificacion-tabla dt,
+.ficha-tabla dt {
+  font-size: 0.78rem;
+  color: var(--tinta-tenue);
+  font-weight: 600;
+}
+
+.clasificacion-tabla dd,
+.ficha-tabla dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.clasificacion-nota {
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+}
+
+/* ---------- Filtros del catálogo ---------- */
+.catalogo-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.buscador {
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid var(--borde);
+  background: #fff;
+  color: var(--tinta-tenue);
+  transition: border-color var(--dur-media), box-shadow var(--dur-media);
+}
+
+.buscador:focus-within {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 15%, transparent);
+}
+
+.buscador input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  min-width: 0;
+  color: var(--tinta);
+}
+
+/* ---------- Mosaico de piezas ---------- */
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  transition: opacity var(--dur-media);
+}
+
+.mosaico.actualizando {
+  opacity: 0.55;
+}
+
+.pieza {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--borde);
+  background: #fff;
+  cursor: pointer;
+  text-align: center;
+  transition: transform var(--dur-media) var(--curva-rebote), border-color var(--dur-media), box-shadow var(--dur-media);
+}
+
+.pieza:hover {
+  transform: perspective(600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--color) 18%, transparent);
+  border-color: color-mix(in srgb, var(--color) 40%, white);
+}
+
+.pieza:active {
+  transform: scale(0.95);
+}
+
+.pieza.activa {
+  border-color: var(--color);
+  background: color-mix(in srgb, var(--color) 8%, white);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--color) 25%, transparent);
+  transform: translateY(-3px);
+}
+
+.pieza-icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--color);
+  background: color-mix(in srgb, var(--color) 12%, white);
+  transition: transform var(--dur-lenta) var(--curva-rebote), background-color var(--dur-media), color var(--dur-media);
+}
+
+.pieza.activa .pieza-icono {
+  background: var(--color);
+  color: #fff;
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.pieza-nombre {
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.pieza-visto {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--exito);
+  animation: aparecer-pop 0.4s var(--curva-rebote);
+}
+
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 26px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1.5px dashed var(--borde);
+  color: var(--tinta-suave);
+}
+
+/* ---------- Ficha técnica ---------- */
+.ficha {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid color-mix(in srgb, var(--color, var(--acento)) 30%, var(--borde));
+  box-shadow: var(--sombra-alta);
+  animation: ficha-entra 0.5s var(--curva-salida) both;
+}
+
+@keyframes ficha-entra {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-14deg) translateX(24px);
+  }
+}
+
+.ficha-vacia {
+  justify-items: center;
+  text-align: center;
+  color: var(--tinta-tenue);
+  box-shadow: none;
+  border-style: dashed;
+  padding: 40px 20px;
+}
+
+.ficha-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ficha-cabeza h3 {
+  font-size: 1.2rem;
+}
+
+.ficha-icono {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--color);
+}
+
+.ficha-categoria {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color);
+}
+
+.ficha-funcion {
+  font-weight: 650;
+  font-size: 1rem;
+}
+
+.ficha-texto {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.ficha-tabla {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--borde);
+  border: 1px solid var(--borde);
+}
+
+.ficha-tabla div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 10px;
+  padding: 9px 12px;
+  background: #fff;
+}
+
+.ficha-tabla dd {
+  margin: 0;
+}
+
+.ficha-bloque p {
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+  margin-top: 4px;
+}
+
+.ficha-analogia {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color, var(--acento)) 8%, white);
+}
+
+.ficha-bloque .chips {
+  margin-top: 8px;
+}
+
+.chip-boton {
+  cursor: pointer;
+  background: #fff;
+  transition: border-color var(--dur-media), color var(--dur-media), transform var(--dur-rapida);
+}
+
+.chip-boton:hover {
+  border-color: var(--acento);
+  color: var(--acento-fuerte);
+}
+
+.chip-boton.chip-acento {
+  background: var(--acento-suave);
+  border-color: color-mix(in srgb, var(--acento) 40%, transparent);
+}
+
+.chip-boton:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Jerarquía de memoria ---------- */
+.jerarquia {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--fondo-suave);
+  display: grid;
+  gap: 10px;
+}
+
+.jerarquia h3 {
+  font-size: 1rem;
+}
+
+.jerarquia .tarjeta-sub {
+  margin-bottom: 4px;
+}
+
+.jerarquia-fila {
+  display: grid;
+  grid-template-columns: 100px 1fr 150px;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.jerarquia-nombre {
+  font-weight: 650;
+}
+
+.jerarquia-fila .medidor-pista {
+  background: #fff;
+  height: 12px;
+}
+
+.jerarquia-valor {
+  display: flex;
+  flex-direction: column;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.jerarquia-valor small {
+  font-weight: 500;
+  color: var(--tinta-tenue);
+}
+
+@media (max-width: 560px) {
+  .jerarquia-fila {
+    grid-template-columns: 80px 1fr;
+  }
+
+  .jerarquia-valor {
+    grid-column: 2;
+  }
+
+  .ficha-tabla div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+.panel-ficha {
+  scroll-margin-top: 84px; /* espacio para el encabezado fijo */
+}
+
+/* ---------- Ficha fija con deslizador propio (pantallas anchas) ---------- */
+@media (min-width: 901px) {
+  .panel-ficha {
+    top: 84px; /* debajo del encabezado */
+  }
+
+  /* Alto máximo: lo que queda entre el encabezado y la barra inferior */
+  .ficha-desplazable {
+    max-height: calc(100dvh - 84px - 96px);
+  }
+
+  /* El nombre del componente se queda visible mientras se lee la ficha */
+  .ficha-desplazable .ficha-cabeza {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: -20px -20px 0;
+    padding: 20px 20px 12px;
+    background: linear-gradient(#fff 85%, rgba(255, 255, 255, 0));
+    border-radius: 18px 18px 0 0;
+  }
+
+  /* El dibujo de la tarjeta madre nunca es más alto que la pantalla */
+  .tarjeta-madre svg {
+    max-height: calc(100dvh - 230px);
+  }
+}

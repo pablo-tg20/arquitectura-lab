@@ -1,0 +1,288 @@
+/* SimuladorMemoria.css: carrera entre memorias y prueba de apagado */
+
+.memoria {
+  display: grid;
+  gap: 16px;
+}
+
+.memoria-controles {
+  gap: 10px;
+}
+
+.carriles {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 59px, rgba(0, 0, 0, 0.035) 59px 60px),
+    linear-gradient(160deg, #fffaf5, #f8f3ff);
+  border: 1px solid var(--borde);
+  transition: background-color var(--dur-lenta), filter var(--dur-lenta);
+}
+
+/* Sin energía la pista se oscurece un poco */
+.carriles.sin-energia {
+  filter: saturate(0.6);
+  background-color: #efeaf2;
+}
+
+.meta-cpu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--c-procesamiento);
+}
+
+.carril {
+  display: grid;
+  grid-template-columns: minmax(180px, 230px) minmax(0, 1fr) minmax(170px, 220px);
+  grid-template-areas:
+    'info pista resultado'
+    'info datos datos';
+  gap: 6px 14px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--borde);
+}
+
+.carril-info {
+  grid-area: info;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.carril-info small {
+  display: block;
+  color: var(--tinta-tenue);
+  font-size: 0.78rem;
+}
+
+.carril-icono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+}
+
+/* Pista: el dato sale de la derecha (memoria) y llega a la izquierda (CPU) */
+.carril-pista {
+  grid-area: pista;
+  position: relative;
+  height: 14px;
+  border-radius: 14px;
+  background: var(--fondo-suave);
+}
+
+.carril-pista::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.carril.en-carrera .carril-pista::before {
+  animation: carril-avanza var(--duracion) linear forwards;
+}
+
+@keyframes carril-avanza {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.dato {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  margin: -11px -11px 0 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--acento-2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento-2) 25%, transparent);
+}
+
+.carril.en-carrera .dato {
+  animation: dato-viaja var(--duracion) linear forwards;
+}
+
+@keyframes dato-viaja {
+  to {
+    right: 100%;
+    margin-right: -11px;
+  }
+}
+
+/* Medalla del lugar de llegada */
+.lugar {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--tinta-suave);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: aparecer-pop 0.5s var(--curva-rebote);
+}
+
+.lugar-1 {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+}
+
+.lugar-2 {
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+}
+
+.lugar-3 {
+  background: linear-gradient(135deg, #f59e0b, #b45309);
+}
+
+.carril-resultado {
+  grid-area: resultado;
+  display: grid;
+  line-height: 1.25;
+}
+
+.carril-resultado strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+}
+
+.carril-resultado small {
+  font-size: 0.8rem;
+  color: var(--tinta-tenue);
+}
+
+.carril.llego .carril-resultado {
+  animation: aparecer-arriba 0.5s var(--curva-salida);
+}
+
+/* Cuadritos que representan datos guardados en la memoria */
+.carril-datos {
+  grid-area: datos;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--exito);
+}
+
+.carril-datos i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--acento) 70%, white);
+  transition: transform 0.4s var(--curva-entrada), opacity 0.4s;
+  transition-delay: calc(var(--n) * 60ms);
+}
+
+.carril-datos span {
+  margin-left: 6px;
+}
+
+/* Al apagar, los datos de las memorias volátiles se desvanecen */
+.carril-datos.borrados {
+  color: var(--error);
+}
+
+.carril-datos.borrados i {
+  opacity: 0.15;
+  transform: scale(0.3) translateY(8px);
+}
+
+.memoria-nota {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--acento-suave);
+}
+
+.memoria-nota .icono {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--acento-fuerte);
+}
+
+/* En celular cada carril es más compacto para ver las cuatro memorias casi al mismo tiempo */
+@media (max-width: 760px) {
+  .carriles {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .carril {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'info resultado'
+      'pista pista'
+      'datos datos';
+    gap: 8px 10px;
+    padding: 10px;
+  }
+
+  .carril-info small {
+    display: none;
+  }
+
+  .carril-icono {
+    width: 32px;
+    height: 32px;
+  }
+
+  .carril-resultado {
+    text-align: right;
+  }
+
+  .carril-resultado small {
+    font-size: 0.72rem;
+  }
+
+  .carril-datos {
+    font-size: 0.74rem;
+  }
+
+  .carril-datos i {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.carriles {
+  scroll-margin-top: 80px;
+}
+
+@media (max-width: 560px) {
+  .memoria-controles .boton {
+    flex: 1 1 140px;
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: normal;
+  }
+}

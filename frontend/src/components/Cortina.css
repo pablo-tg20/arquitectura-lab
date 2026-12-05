@@ -1,0 +1,125 @@
+/* Cortina.css: transición tipo "portal" entre etapas */
+
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--c2) 70%, transparent), transparent 45%),
+    radial-gradient(circle at 80% 85%, color-mix(in srgb, #eab308 45%, transparent), transparent 40%),
+    linear-gradient(135deg, var(--c1), color-mix(in srgb, var(--c1) 55%, var(--c2)));
+}
+
+/* Fase 1: un círculo crece desde el punto donde se hizo clic hasta cubrir la pantalla */
+.cortina-cubre {
+  animation: cortina-cubre 650ms cubic-bezier(0.65, 0, 0.3, 1) both;
+}
+
+@keyframes cortina-cubre {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--x) var(--y));
+  }
+}
+
+/* Fase 2: la cortina se levanta y deja ver la etapa nueva */
+.cortina-descubre {
+  animation: cortina-descubre 750ms cubic-bezier(0.65, 0, 0.3, 1) both;
+}
+
+@keyframes cortina-descubre {
+  from {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0 round 0 0 50% 50%);
+  }
+}
+
+/* Número grande con contorno y nombre de la etapa */
+.cortina-texto {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  color: #fff;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.cortina-numero {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(5rem, 16vw, 11rem);
+  font-weight: 800;
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+  animation: cortina-numero 800ms 220ms var(--curva-rebote) both;
+}
+
+.cortina-titulo {
+  font-family: var(--fuente-titulo);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  animation: cortina-titulo 700ms 380ms var(--curva-salida) both;
+}
+
+@keyframes cortina-numero {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+}
+
+@keyframes cortina-titulo {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(6px);
+  }
+}
+
+.cortina-orbe {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  animation: orbe 1.6s var(--curva-salida) both;
+}
+
+.o1 {
+  width: 46vmin;
+  height: 46vmin;
+  top: -10vmin;
+  right: -8vmin;
+}
+
+.o2 {
+  width: 28vmin;
+  height: 28vmin;
+  bottom: 6vmin;
+  left: 8vmin;
+  background: rgba(255, 255, 255, 0.08);
+  animation-delay: 80ms;
+}
+
+.o3 {
+  width: 12vmin;
+  height: 12vmin;
+  top: 22%;
+  left: 24%;
+  background: rgba(255, 255, 255, 0.18);
+  animation-delay: 140ms;
+}
+
+@keyframes orbe {
+  from {
+    transform: scale(0.4) translateY(40px);
+    opacity: 0;
+  }
+}

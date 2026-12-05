@@ -1,0 +1,8 @@
+{
+  // Python del entorno virtual del backend (lo crea setup.bat)
+  "python.defaultInterpreterPath": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+  // Activa el entorno virtual al abrir una terminal en VS Code
+  "python.terminal.activateEnvironment": true,
+  // Permite que Pylance encuentre los paquetes datos y logica al importar
+  "python.analysis.extraPaths": ["${workspaceFolder}/backend"]
+}

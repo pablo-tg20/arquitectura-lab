@@ -1,0 +1,461 @@
+/* Aplicaciones.css: gráfica comparativa, recomendaciones y simulador de cuello de botella */
+
+.acciones {
+  margin-top: 16px;
+}
+
+.acciones .aviso {
+  flex: 1 1 260px;
+}
+
+.destacado {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.desactualizada {
+  opacity: 0.6;
+  filter: grayscale(0.4);
+  transition: opacity var(--dur-media), filter var(--dur-media);
+}
+
+/* ---------- Comparación ---------- */
+.comparacion {
+  display: grid;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--borde);
+}
+
+.comparacion h3 {
+  font-size: 1.02rem;
+}
+
+.leyenda-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--tinta-suave);
+}
+
+.leyenda-apps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leyenda-apps span {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.grafica {
+  display: grid;
+  gap: 14px;
+}
+
+.grafica-grupo {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.grafica-recurso {
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.grafica-barras {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+
+.grafica-barra {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px; /* pista de 0 a 10 + espacio fijo para la etiqueta */
+  align-items: center;
+  gap: 8px;
+  height: 16px;
+}
+
+.gb-pista {
+  position: relative;
+  height: 100%;
+  border-radius: 6px;
+  /* rayas cada punto de la escala */
+  background-image: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(0, 0, 0, 0.07) calc(10% - 1px) 10%);
+}
+
+.grafica-relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  border-radius: 6px;
+  transform-origin: left;
+  animation: crecer-x 0.8s var(--curva-salida) both;
+  animation-delay: calc(var(--i) * 35ms + 120ms);
+}
+
+.grafica-barra span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tinta-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.conclusiones,
+.recomendacion {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.conclusiones ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.piezas {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.piezas li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--acento);
+}
+
+.pieza-recurso {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--acento-fuerte);
+}
+
+.piezas small {
+  color: var(--tinta-suave);
+  font-size: 0.85rem;
+}
+
+/* ---------- Cuello de botella ---------- */
+.cuello {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.segmentos-apps {
+  margin-top: 8px;
+  border-radius: 18px;
+}
+
+.deslizadores {
+  display: grid;
+  gap: 14px;
+}
+
+.deslizador {
+  display: grid;
+  gap: 6px;
+}
+
+.deslizador-cabeza {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.deslizador-cabeza strong {
+  color: var(--acento-fuerte);
+  text-align: right;
+}
+
+/* Deslizador con la parte recorrida en color */
+.deslizador input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--acento) var(--avance), var(--borde) var(--avance));
+  cursor: pointer;
+}
+
+.deslizador input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--acento);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  transition: transform var(--dur-rapida) var(--curva-rebote);
+}
+
+.deslizador input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+
+.deslizador input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--acento);
+}
+
+.resultado-cuello {
+  display: grid;
+  gap: 16px;
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida);
+}
+
+.resultado-cuello-cabeza {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(150deg, var(--acento-suave), #fff 80%);
+}
+
+.mejora {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--acento-fuerte);
+  font-weight: 600;
+}
+
+.mejora .icono {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.coberturas {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coberturas li {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+  background: #fff;
+  transition: border-color var(--dur-media);
+}
+
+.coberturas li.es-cuello {
+  border-color: var(--error);
+  box-shadow: 0 0 0 4px var(--error-fondo);
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida) both, latir-error 1.6s 0.8s ease-in-out 2;
+}
+
+@keyframes latir-error {
+  50% {
+    box-shadow: 0 0 0 9px var(--error-fondo);
+  }
+}
+
+.coberturas small {
+  color: var(--tinta-tenue);
+}
+
+.cobertura-pista {
+  position: relative;
+  height: 12px;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+
+.cobertura-relleno {
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  animation: crecer-x 0.8s var(--curva-salida) both;
+  animation-delay: calc(var(--i) * 70ms + 150ms);
+}
+
+.estado-limita {
+  background: linear-gradient(90deg, #ff9aa8, var(--error));
+}
+
+.estado-adecuado {
+  background: linear-gradient(90deg, #7fdcaa, var(--exito));
+}
+
+.estado-sobrado {
+  background: linear-gradient(90deg, #ffd27a, #e09b00);
+}
+
+/* Marca vertical: lo que pide la aplicación */
+.cobertura-marca {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 4px;
+  background: var(--tinta);
+}
+
+@media (max-width: 900px) {
+  .cuello {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .grafica-grupo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .resultado-cuello-cabeza {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Espacio para el encabezado fijo al desplazarse hasta un resultado */
+.ancla {
+  scroll-margin-top: 84px;
+}
+
+/* Resumen en vivo del simulador (junto a los deslizadores) */
+.resumen-vivo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--estado);
+  background: color-mix(in srgb, var(--estado) 10%, white);
+  transition: background-color var(--dur-media), border-color var(--dur-media);
+}
+
+.resumen-vivo strong {
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+  color: var(--estado);
+  min-width: 70px;
+}
+
+.resumen-vivo span {
+  display: grid;
+  font-weight: 650;
+}
+
+.resumen-vivo small {
+  font-weight: 500;
+  color: var(--tinta-tenue);
+}
+
+.resumen-vivo.estado-bien {
+  --estado: var(--exito);
+}
+
+.resumen-vivo.estado-medio {
+  --estado: #c27c00;
+}
+
+.resumen-vivo.estado-mal {
+  --estado: var(--error);
+}
+
+/* Explicación para leer las gráficas */
+.como-leer {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--fondo-suave);
+}
+
+
+.grafica-barra span {
+  white-space: nowrap;
+}
+
+/* Eje numérico debajo de la gráfica */
+.grafica-eje {
+  margin-top: -6px;
+}
+
+.eje-numeros {
+  position: relative;
+  height: 18px;
+  margin: 0 114px 0 10px; /* alineado con la pista (sin el espacio de la etiqueta) */
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--tinta-tenue);
+}
+
+.eje-numeros span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+/* Leyenda del simulador de cuello de botella */
+.leyenda-cuello {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--tinta-suave);
+}
+
+.leyenda-cuello span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-barra {
+  width: 26px;
+  height: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7fdcaa, var(--exito));
+}
+
+.lc-linea {
+  width: 4px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--tinta);
+}
+
+.tarjeta-titulo .etiqueta-equipo {
+  margin-left: 4px;
+}

@@ -1,0 +1,45 @@
+{
+  // Tareas de VS Code: Terminal > Run Task... > dev arranca backend y frontend a la vez
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Tarea del backend: uvicorn con recarga automática en el puerto 8001
+      "label": "API (FastAPI)",
+      "type": "shell",
+      "command": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "args": ["-m", "uvicorn", "main:app", "--reload", "--port", "8001"],
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "presentation": { "group": "dev", "panel": "dedicated", "reveal": "always", "clear": true, "focus": false },
+      "problemMatcher": []
+    },
+    {
+      // Tarea del frontend: servidor de Vite en el puerto 5174
+      "label": "WEB (Vite)",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "presentation": { "group": "dev", "panel": "dedicated", "reveal": "always", "clear": true, "focus": false },
+      "problemMatcher": []
+    },
+    {
+      // Tarea compuesta: lanza las dos anteriores en paralelo (Ctrl + Shift + B)
+      "label": "dev",
+      "detail": "Arranca backend y frontend en el terminal integrado",
+      "dependsOn": ["API (FastAPI)", "WEB (Vite)"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      // Tarea para detener los dos servidores con stop.bat
+      "label": "stop",
+      "detail": "Detiene backend (8001) y frontend (5174)",
+      "type": "shell",
+      "command": "cmd",
+      "args": ["/c", "${workspaceFolder}\\stop.bat"],
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true, "focus": true },
+      "problemMatcher": []
+    }
+  ]
+}

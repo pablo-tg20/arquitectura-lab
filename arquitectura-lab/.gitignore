@@ -1,0 +1,15 @@
+# Entorno virtual de Python (cada quien lo crea con setup.bat)
+backend/venv/
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Dependencias de Node (se reinstalan con npm install)
+node_modules/
+# Carpeta generada por npm run build
+dist/
+# Variables de entorno locales
+.env
+.env.local
+# Registros de errores
+*.log

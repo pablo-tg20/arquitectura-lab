@@ -1,0 +1,201 @@
+/* Ambientes.css: necesidades, formulario del caso práctico y tarjeta de propuesta */
+
+.necesidades {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--fondo-suave);
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida);
+}
+
+.propuesta .necesidades {
+  margin-top: 10px;
+}
+
+.formulario-ambiente {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.formulario-ambiente .segmentos {
+  align-self: start;
+}
+
+.apps-ambiente {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ---------- Propuesta ---------- */
+.propuesta {
+  display: grid;
+  gap: 18px;
+  border: 1.5px solid color-mix(in srgb, var(--acento) 30%, var(--borde));
+  animation: propuesta-entra 0.75s var(--curva-rebote) both;
+}
+
+@keyframes propuesta-entra {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(14deg) translateY(40px) scale(0.96);
+  }
+}
+
+.propuesta h3 {
+  font-size: 1rem;
+}
+
+.propuesta-cabeza {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.propuesta-cabeza h2 {
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  margin: 2px 0 4px;
+}
+
+.propuesta-icono {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--acento), var(--acento-fuerte));
+  animation: aparecer-pop 0.6s 0.3s var(--curva-rebote) both;
+}
+
+.lista-check {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.lista-check li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.lista-check li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--acento-suave)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23147740' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    center / 11px no-repeat;
+}
+
+.propuesta .chips {
+  margin-top: 8px;
+}
+
+/* Tabla de calor para comparar ambientes */
+.compara-ambientes {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.ca-tabla {
+  display: grid;
+  gap: 4px;
+  min-width: 520px;
+}
+
+.ca-fila {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.4fr) repeat(4, minmax(70px, 1fr));
+  gap: 4px;
+  align-items: center;
+  padding: 3px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color var(--dur-media), background-color var(--dur-media);
+}
+
+.ca-fila:hover {
+  background: var(--fondo-suave);
+}
+
+.ca-fila.elegida {
+  border-color: var(--acento);
+  background: var(--acento-suave);
+}
+
+.ca-cabeza {
+  cursor: default;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--tinta-tenue);
+  text-align: center;
+}
+
+.ca-cabeza:hover {
+  background: none;
+}
+
+.ca-cabeza span:first-child {
+  text-align: left;
+  padding-left: 8px;
+}
+
+.ca-nombre {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+/* Más intenso = necesidad más alta */
+.ca-celda {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--cc) 80%, black);
+  background: color-mix(in srgb, var(--cc) calc(var(--v) * 70%), white);
+}
+
+.compara-prueba {
+  display: grid;
+  gap: 14px;
+}
+
+.compara-prueba .tarjeta-sub {
+  margin-bottom: 0;
+}
+
+.propuesta-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.necesidades .medidor {
+  grid-template-columns: minmax(110px, 160px) 1fr 110px;
+}

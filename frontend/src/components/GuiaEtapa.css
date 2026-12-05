@@ -1,0 +1,118 @@
+/* GuiaEtapa.css: pasos de la etapa unidos por una línea, con el paso actual resaltado */
+
+.guia-etapa {
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radio);
+  background: #fff;
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+}
+
+.guia-etapa ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guia-paso {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--borde);
+  background: var(--fondo-suave);
+  transition: border-color var(--dur-media), background-color var(--dur-media);
+}
+
+/* Flecha entre pasos (solo cuando están en fila) */
+@media (min-width: 900px) {
+  .guia-paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -9px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2.5px solid var(--tinta-tenue);
+    border-right: 2.5px solid var(--tinta-tenue);
+    transform: translate(0, -50%) rotate(45deg);
+  }
+}
+
+.guia-paso p {
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  margin-top: 2px;
+}
+
+.guia-paso strong {
+  font-size: 0.95rem;
+}
+
+.guia-numero {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--tinta-tenue);
+  background: #fff;
+  border: 2px solid var(--borde);
+}
+
+.guia-actual {
+  border-color: var(--acento);
+  background: linear-gradient(150deg, var(--acento-suave), #fff 80%);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--acento) 15%, transparent);
+}
+
+.guia-actual .guia-numero {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+  animation: guia-pulso 1.8s ease-in-out infinite;
+}
+
+@keyframes guia-pulso {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--acento) 18%, transparent);
+  }
+}
+
+.guia-listo {
+  border-color: color-mix(in srgb, var(--exito) 35%, white);
+  background: var(--exito-fondo);
+}
+
+.guia-listo .guia-numero {
+  color: #fff;
+  border-color: transparent;
+  background: var(--exito);
+}
+
+/* Explicación de cómo se conecta esta etapa con otra */
+.guia-puente {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--acento-fuerte);
+  background: var(--acento-suave);
+}
+
+.guia-puente .icono {
+  flex-shrink: 0;
+  margin-top: 3px;
+}

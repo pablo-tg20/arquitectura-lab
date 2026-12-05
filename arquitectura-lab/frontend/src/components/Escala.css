@@ -1,0 +1,88 @@
+/* Escala.css: leyenda de la escala 1-10 y etiquetas de "tu equipo" vs "propuesta" */
+
+/* Colores fijos en toda la app: violeta = lo que armaste tú, verde = lo que propone la app */
+:root {
+  --color-tuyo: #7c3aed;
+  --color-propuesta: #16a34a;
+  --color-necesita: #221d2e;
+}
+
+.escala {
+  display: grid;
+  gap: 6px;
+}
+
+.escala-zonas {
+  display: grid;
+  grid-template-columns: 3fr 3fr 2fr 2fr; /* proporcional al tamaño de cada zona en la escala */
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
+.escala-zona {
+  display: grid;
+  padding: 5px 4px;
+  line-height: 1.15;
+}
+
+.escala-zona small {
+  opacity: 0.75;
+}
+
+.escala-zona.z1 {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.escala-zona.z2 {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.escala-zona.z3 {
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.escala-zona.z4 {
+  background: #fecdd3;
+  color: #9f1239;
+}
+
+.escala p {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 0.8rem;
+  color: var(--tinta-tenue);
+}
+
+.escala p .icono {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.etiqueta-equipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiqueta-equipo.eq-tuyo {
+  color: var(--color-tuyo);
+  background: color-mix(in srgb, var(--color-tuyo) 12%, white);
+  border: 1.5px solid color-mix(in srgb, var(--color-tuyo) 35%, white);
+}
+
+.etiqueta-equipo.eq-propuesta {
+  color: #15803d;
+  background: color-mix(in srgb, var(--color-propuesta) 12%, white);
+  border: 1.5px solid color-mix(in srgb, var(--color-propuesta) 35%, white);
+}

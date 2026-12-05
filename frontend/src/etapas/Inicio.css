@@ -1,0 +1,161 @@
+/* Inicio.css: bienvenida, ilustración animada y mapa del recorrido */
+
+.inicio-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  padding: clamp(22px, 4vw, 40px);
+  background: linear-gradient(150deg, #fff 0%, #fff 55%, var(--acento-suave) 100%);
+}
+
+.inicio-texto {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.inicio-texto h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 800;
+}
+
+.inicio-texto > p {
+  color: var(--tinta-suave);
+  max-width: 54ch;
+}
+
+.inicio-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.inicio-formulario .campo {
+  flex: 1 1 240px;
+}
+
+.inicio-formulario .boton {
+  margin-top: 29px;
+}
+
+.inicio-ilustracion {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+
+.pista {
+  fill: none;
+  stroke: #dcdcef;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Pulso de color que recorre cada pista hacia el chip */
+.pista-dato {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 214;
+  animation: viajar-dato 2.6s linear infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+
+@keyframes viajar-dato {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chip-cuerpo {
+  transform-origin: 160px 140px;
+  animation: respirar 3.2s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.chip-texto {
+  font-family: var(--fuente-titulo);
+  font-weight: 800;
+  font-size: 26px;
+  fill: var(--acento-fuerte);
+}
+
+.inicio-subtitulo {
+  margin: 30px 0 14px;
+  font-size: 1.15rem;
+}
+
+.inicio-mapa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.inicio-paso {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--borde);
+}
+
+.inicio-paso strong {
+  font-size: 0.95rem;
+}
+
+.inicio-paso p {
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+  margin-top: 2px;
+}
+
+.inicio-paso-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  color: var(--acento-fuerte);
+  background: var(--acento-suave);
+}
+
+@media (max-width: 760px) {
+  .inicio-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .inicio-ilustracion {
+    max-width: 240px;
+    order: -1;
+  }
+
+  .inicio-formulario .boton {
+    margin-top: 0;
+    width: 100%;
+  }
+}
+
+/* Los pulsos de datos alternan entre los dos colores de la etapa y un amarillo */
+.inicio-ilustracion g:nth-child(3n + 2) .pista-dato {
+  stroke: var(--acento-2);
+}
+
+.inicio-ilustracion g:nth-child(3n + 3) .pista-dato {
+  stroke: #eab308;
+}

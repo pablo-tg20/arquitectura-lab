@@ -1,0 +1,622 @@
+/* Chipset.css: diagrama SVG de la tarjeta madre, paquete animado y panel del simulador */
+
+/* ---------- Escenario: diagrama y explicación lado a lado ---------- */
+.escenario {
+  scroll-margin-top: 80px; /* deja espacio para el encabezado fijo al desplazarse hasta aquí */
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.escenario-cabeza {
+  margin-bottom: 12px;
+}
+
+.escenario-rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* El dibujo nunca es más alto que la pantalla: así siempre cabe junto con la explicación */
+.escenario-diagrama .diagrama > svg {
+  max-height: calc(100dvh - 250px);
+  min-height: 260px;
+}
+
+/* La explicación tiene la misma altura máxima y se desplaza por dentro si crece */
+.escenario-panel {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-height: calc(100dvh - 232px); /* cabe completo entre el encabezado y la barra inferior */
+}
+
+.panel-guia {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1.5px dashed color-mix(in srgb, var(--acento) 35%, var(--borde));
+  background: linear-gradient(160deg, var(--acento-suave), #fff 60%, color-mix(in srgb, var(--acento-2) 12%, white));
+  color: var(--acento-fuerte);
+}
+
+.panel-guia p {
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+}
+
+/* ---------- Controles ---------- */
+.controles {
+  display: grid;
+  gap: 14px;
+}
+
+.controles .tarjeta-titulo {
+  margin-bottom: 0;
+}
+
+.controles-pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.controles-pie .operacion-descripcion {
+  flex: 1 1 260px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+.campo-tamano {
+  width: 140px;
+}
+
+.campo-tamano input {
+  min-height: 44px;
+}
+
+/* ---------- Diagrama ---------- */
+.diagrama {
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, #dfe3f0 1px, transparent 0) 0 0 / 22px 22px,
+    linear-gradient(160deg, #fbfcff, #f2fbfa);
+  border: 1px solid var(--borde);
+  padding: 8px;
+}
+
+.diagrama > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Enlaces: línea base + línea de flujo que solo se ve cuando se usa */
+.enlace-base {
+  stroke: #cfd3e6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke var(--dur-media), opacity var(--dur-media), stroke-width var(--dur-media);
+}
+
+.enlace-flujo {
+  stroke: var(--acento);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 14;
+  opacity: 0;
+  transition: opacity var(--dur-media);
+}
+
+.simulando .enlace .enlace-base {
+  opacity: 0.45;
+}
+
+.enlace.resaltado .enlace-base {
+  stroke: color-mix(in srgb, var(--acento) 55%, #cfd3e6);
+  stroke-width: 7;
+  opacity: 1;
+}
+
+.enlace.recorrido .enlace-base {
+  stroke: color-mix(in srgb, var(--acento) 45%, white);
+  stroke-width: 7;
+  opacity: 1;
+}
+
+.enlace.actual .enlace-base {
+  stroke: color-mix(in srgb, var(--acento) 25%, white);
+  stroke-width: 12;
+  opacity: 1;
+}
+
+.enlace.actual .enlace-flujo {
+  opacity: 1;
+  animation: fluir 0.6s linear infinite;
+}
+
+@keyframes fluir {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Nodos */
+.nodo {
+  cursor: pointer;
+  outline: none;
+}
+
+.nodo-cuerpo {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--dur-media) var(--curva-rebote), opacity var(--dur-media);
+}
+
+.nodo rect {
+  fill: #fff;
+  stroke: var(--tipo);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 4px 8px rgba(40, 40, 90, 0.08));
+  transition: fill var(--dur-media), stroke-width var(--dur-media);
+}
+
+.nodo-icono {
+  fill: none;
+  stroke: var(--tipo);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nodo text {
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  font-weight: 700;
+  fill: var(--tinta);
+  pointer-events: none;
+}
+
+.nodo:hover .nodo-cuerpo,
+.nodo:focus-visible .nodo-cuerpo {
+  transform: scale(1.06);
+}
+
+.nodo:focus-visible rect {
+  stroke-width: 4;
+}
+
+.nodo.elegido rect {
+  fill: color-mix(in srgb, var(--tipo) 14%, white);
+  stroke-width: 4;
+}
+
+/* Durante la simulación se atenúan los nodos fuera de la ruta (el fondo sigue opaco para tapar las líneas) */
+.simulando .nodo:not(.en-ruta) rect {
+  stroke-opacity: 0.4;
+}
+
+.simulando .nodo:not(.en-ruta) text,
+.simulando .nodo:not(.en-ruta) .nodo-icono {
+  opacity: 0.45;
+}
+
+.nodo.activo .nodo-cuerpo {
+  animation: nodo-activo 1s var(--curva-salida) infinite alternate;
+}
+
+.nodo.activo rect {
+  fill: color-mix(in srgb, var(--tipo) 16%, white);
+  stroke-width: 4;
+}
+
+@keyframes nodo-activo {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.tipo-procesamiento { --tipo: var(--c-procesamiento); }
+.tipo-memoria { --tipo: var(--c-memoria); }
+.tipo-comunicacion { --tipo: var(--c-comunicacion); }
+.tipo-almacenamiento { --tipo: var(--c-almacenamiento); }
+.tipo-graficos { --tipo: var(--c-graficos); }
+.tipo-entrada_salida { --tipo: var(--c-entrada_salida); }
+
+/* Etiqueta del bus activo */
+.etiqueta-enlace {
+  animation: aparecer-pop 0.4s var(--curva-rebote);
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.etiqueta-enlace rect {
+  fill: var(--tinta);
+}
+
+.etiqueta-enlace text {
+  fill: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  font-family: var(--fuente-texto);
+}
+
+/* Paquete de datos */
+.paquete {
+  pointer-events: none;
+}
+
+.paquete.en-movimiento {
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.paquete-nucleo {
+  fill: var(--acento-2);
+  stroke: var(--tinta);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--acento-2) 80%, transparent));
+}
+
+.paquete-halo {
+  fill: color-mix(in srgb, var(--acento-2) 40%, transparent);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 1s ease-out infinite;
+}
+
+@keyframes halo {
+  from {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Leyenda */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+}
+
+.leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leyenda span {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+/* Información del nodo elegido */
+.info-nodo-cerrar {
+  justify-self: start;
+}
+
+.info-nodo {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid color-mix(in srgb, var(--color) 35%, var(--borde));
+  background: color-mix(in srgb, var(--color) 5%, white);
+  display: grid;
+  gap: 10px;
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida);
+}
+
+.info-nodo-cabeza {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.info-nodo-cabeza p {
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+}
+
+.info-nodo .ficha-icono {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.conexiones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.conexiones li {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  font-size: 0.88rem;
+}
+
+.conexiones span {
+  color: var(--acento-fuerte);
+  font-weight: 600;
+}
+
+.conexiones small {
+  color: var(--tinta-tenue);
+  margin-top: 2px;
+}
+
+/* ---------- Simulador ---------- */
+.simulador {
+  display: grid;
+  gap: 14px;
+}
+
+.simulador .tarjeta-sub {
+  margin-bottom: 0;
+}
+
+.operaciones {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.operaciones legend {
+  margin-bottom: 8px;
+}
+
+.operacion-descripcion {
+  font-size: 0.88rem;
+  color: var(--acento-fuerte);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--acento-suave);
+  animation: aparecer-abajo var(--dur-media) var(--curva-salida);
+}
+
+.operacion {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px;
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.3;
+  border-radius: 12px;
+  border: 1.5px solid var(--borde);
+  cursor: pointer;
+  transition: border-color var(--dur-media), background-color var(--dur-media), transform var(--dur-rapida);
+}
+
+.operacion:hover {
+  border-color: color-mix(in srgb, var(--acento) 40%, white);
+}
+
+.operacion:active {
+  transform: scale(0.98);
+}
+
+.operacion {
+  border-left: 5px solid var(--tono);
+}
+
+.operacion.activa {
+  border-color: var(--tono);
+  background: color-mix(in srgb, var(--tono) 12%, white);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tono) 22%, transparent);
+}
+
+.operacion input {
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--tono);
+}
+
+/* Narración paso a paso */
+.narracion {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--acento-suave), #fff 70%, color-mix(in srgb, var(--acento-2) 12%, white));
+  border: 1px solid color-mix(in srgb, var(--acento) 25%, var(--borde));
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida);
+}
+
+.narracion-puntos {
+  display: flex;
+  gap: 5px;
+}
+
+.narracion-puntos span {
+  flex: 1;
+  height: 6px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  transition: background-color var(--dur-media);
+}
+
+.narracion-puntos .hecho {
+  background: color-mix(in srgb, var(--acento) 45%, white);
+  border-color: transparent;
+}
+
+.narracion-puntos .actual {
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+  border-color: transparent;
+}
+
+.narracion-cuerpo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.narracion-paso {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-height: 92px;
+  animation: narrar 0.45s var(--curva-salida);
+}
+
+@keyframes narrar {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.narracion-paso p {
+  font-size: 1.02rem;
+  font-weight: 550;
+}
+
+.narracion-controles {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex: 1 1 100%;
+}
+
+.resumen-sim {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--acento-suave), #fff 80%);
+  border: 1px solid color-mix(in srgb, var(--acento) 25%, var(--borde));
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida);
+}
+
+.resumen-sim h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--acento-fuerte);
+}
+
+.resumen-sim ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 900px) {
+  .escenario-rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    scroll-margin-top: 76px;
+  }
+
+  /* Mientras se simula, la leyenda se oculta para que el diagrama y la explicación quepan juntos */
+  .con-simulacion .leyenda {
+    display: none;
+  }
+
+  .narracion {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .narracion-paso {
+    min-height: 0;
+    gap: 6px;
+  }
+
+  .narracion-paso p {
+    font-size: 0.95rem;
+  }
+
+  .narracion-controles .boton {
+    min-height: 40px;
+  }
+
+  .escenario-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .escenario-lado .desliza-mas {
+    display: none;
+  }
+
+  .escenario-diagrama .diagrama > svg {
+    max-height: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .nodo text {
+    font-size: 17px;
+  }
+}
+
+/* En celular el diagrama conserva un ancho mínimo legible y se desliza horizontalmente */
+@media (max-width: 640px) {
+  .diagrama {
+    overflow-x: auto;
+  }
+
+  .diagrama > svg {
+    min-width: 500px;
+  }
+
+  .leyenda {
+    font-size: 0.75rem;
+    gap: 4px 10px;
+  }
+}
+
+/* Preguntas guía antes de simular */
+.para-observar {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  color: var(--tinta);
+  font-size: 0.88rem;
+}
+
+.para-observar ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  color: var(--tinta-suave);
+}

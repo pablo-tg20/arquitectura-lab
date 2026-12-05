@@ -1,0 +1,856 @@
+/* index.css: estilos globales — colores, tipografía, piezas reutilizables (botones, tarjetas, chips) y animaciones */
+
+/* Fuentes Sora (títulos) e Inter (texto); sin internet se usan las del sistema */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Tipografías */
+  --fuente-titulo: 'Sora', 'Inter', system-ui, 'Segoe UI', sans-serif;
+  --fuente-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Neutros (fondo claro, texto oscuro con buen contraste) */
+  --tinta: #221d2e; /* texto principal */
+  --tinta-suave: #575169; /* texto secundario */
+  --tinta-tenue: #857f97; /* ayudas y etiquetas */
+  --borde: #ece6ee; /* bordes de tarjetas */
+  --tarjeta: #ffffff; /* fondo de tarjetas */
+  --fondo: #fdf8f4; /* fondo general: crema cálido */
+  --fondo-suave: #f8f3f6; /* fondo de zonas secundarias */
+
+  /* Color de cada tipo de componente (diagramas y fichas) */
+  --c-procesamiento: #7c3aed; /* violeta */
+  --c-memoria: #2f7bf5; /* azul (el único azul de la paleta) */
+  --c-comunicacion: #0d9488; /* turquesa */
+  --c-almacenamiento: #16a34a; /* verde */
+  --c-graficos: #f97316; /* naranja */
+  --c-entrada_salida: #e11d48; /* rojo coral */
+  --c-energia: #ca8a04; /* mostaza */
+
+  /* Estados */
+  --exito: #138a52;
+  --exito-fondo: #e6f7ee;
+  --aviso: #b26a00;
+  --aviso-fondo: #fff5e0;
+  --error: #d6344b;
+  --error-fondo: #fff0f2;
+
+  /* Acento de la etapa (cada etapa lo cambia en App.css) */
+  --acento: #7c3aed;
+  --acento-fuerte: #5b21b6;
+  --acento-suave: #f3ecff;
+  --acento-2: #ec4899; /* segundo color de la etapa (degradados y detalles) */
+
+  /* Medidas */
+  --radio: 20px;
+  --radio-chico: 12px;
+  --sombra: 0 1px 2px rgba(50, 30, 60, 0.05), 0 8px 24px rgba(90, 50, 90, 0.08);
+  --sombra-alta: 0 4px 10px rgba(50, 30, 60, 0.06), 0 22px 48px rgba(90, 50, 90, 0.15);
+
+  /* Movimiento: duraciones y curvas compartidas por toda la app */
+  --dur-rapida: 160ms;
+  --dur-media: 320ms;
+  --dur-lenta: 560ms;
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1); /* frena suavemente al final */
+  --curva-rebote: cubic-bezier(0.34, 1.56, 0.64, 1); /* se pasa un poco y regresa */
+  --curva-entrada: cubic-bezier(0.55, 0, 1, 0.45); /* acelera al salir */
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* El tamaño base crece un poco en monitores grandes para aprovechar el espacio (16 px en laptop, hasta 18 px) */
+html {
+  font-size: clamp(16px, 0.3vw + 11.5px, 18px);
+}
+
+body {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Anillo de foco visible para teclado */
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--acento) 55%, white);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* Texto solo para lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Tarjeta ---------- */
+.tarjeta {
+  position: relative;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 22px;
+}
+
+/* Franja de color en la parte superior de cada tarjeta (dos colores de la etapa) */
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  right: 24px;
+  height: 4px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, var(--acento), var(--acento-2));
+}
+
+.tarjeta-titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.tarjeta-sub {
+  color: var(--tinta-suave);
+  font-size: 0.93rem;
+  margin-bottom: 16px;
+}
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--dur-rapida) var(--curva-salida), box-shadow var(--dur-media) var(--curva-salida),
+    background-color var(--dur-media), border-color var(--dur-media), opacity var(--dur-media);
+}
+
+.boton:active {
+  transform: scale(0.96);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.boton-principal {
+  color: #fff;
+  background: linear-gradient(120deg, var(--acento-fuerte) 0%, var(--acento) 55%, color-mix(in srgb, var(--acento-2) 70%, var(--acento)) 100%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--acento-2) 30%, transparent);
+}
+
+.boton-principal:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--acento-2) 42%, transparent);
+}
+
+.boton-secundario {
+  background: #fff;
+  border-color: var(--borde);
+  color: var(--tinta);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--acento) 45%, white);
+  color: var(--acento-fuerte);
+}
+
+.boton-texto {
+  background: none;
+  border: none;
+  color: var(--acento-fuerte);
+  padding: 6px 10px;
+  min-height: 36px;
+}
+
+.boton-texto:hover {
+  background: var(--acento-suave);
+}
+
+/* Círculo de carga dentro de un botón */
+.girando {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: girar 0.7s linear infinite;
+}
+
+/* ---------- Tarjetas seleccionables (opciones) ---------- */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); /* auto-fit: las tarjetas se estiran y llenan la fila */
+  gap: 12px;
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--borde);
+  background: #fff;
+  cursor: pointer;
+  transition: transform var(--dur-media) var(--curva-rebote), box-shadow var(--dur-media) var(--curva-salida),
+    border-color var(--dur-media), background-color var(--dur-media);
+}
+
+.opcion:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--acento) 40%, white);
+  box-shadow: 0 10px 24px rgba(61, 52, 150, 0.1);
+}
+
+.opcion:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.opcion.activa {
+  border-color: var(--acento);
+  background: linear-gradient(160deg, var(--acento-suave) 0%, #fff 60%, color-mix(in srgb, var(--acento-2) 10%, white) 100%);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--acento) 22%, transparent);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.opcion-icono {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+  transition: transform var(--dur-lenta) var(--curva-rebote);
+}
+
+.opcion.activa .opcion-icono {
+  transform: rotate(-8deg) scale(1.08);
+  background: linear-gradient(135deg, var(--acento), var(--acento-2));
+  color: #fff;
+}
+
+.opcion-nombre {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.opcion-texto {
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+}
+
+/* Palomita que aparece con rebote en la esquina */
+.opcion-marca {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--acento-2);
+  color: #fff;
+  transform: scale(0);
+}
+
+.opcion.activa .opcion-marca {
+  animation: aparecer-pop 0.45s var(--curva-rebote) forwards;
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--fondo-suave);
+  color: var(--tinta-suave);
+  border: 1px solid var(--borde);
+}
+
+.chip-acento {
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+  border-color: transparent;
+}
+
+.chip-exito {
+  background: var(--exito-fondo);
+  color: var(--exito);
+  border-color: transparent;
+}
+
+.chip-aviso {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  border-color: transparent;
+}
+
+.chip-error {
+  background: var(--error-fondo);
+  color: var(--error);
+  border-color: transparent;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Segmentos (botones excluyentes en fila) ---------- */
+.segmentos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 22px; /* no 999px: si los botones bajan a otra línea se vería como una mancha */
+  background: var(--fondo-suave);
+  border: 1px solid var(--borde);
+}
+
+.segmento {
+  border: none;
+  background: none;
+  padding: 8px 16px;
+  min-height: 38px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  transition: background-color var(--dur-media), color var(--dur-media), box-shadow var(--dur-media);
+}
+
+.segmento.activo {
+  background: #fff;
+  color: var(--acento-fuerte);
+  box-shadow: 0 2px 8px rgba(61, 52, 150, 0.14);
+}
+
+/* ---------- Campos ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label,
+.etiqueta {
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.campo input,
+.campo select {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--borde);
+  background: #fff;
+  transition: border-color var(--dur-media), box-shadow var(--dur-media);
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--acento);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 16%, transparent);
+}
+
+.campo.invalido input {
+  border-color: var(--error);
+  background: var(--error-fondo);
+}
+
+.campo-ayuda {
+  font-size: 0.84rem;
+  color: var(--tinta-tenue);
+}
+
+.campo-error {
+  font-size: 0.86rem;
+  color: var(--error);
+  font-weight: 600;
+  animation: aparecer-abajo var(--dur-media) var(--curva-salida);
+}
+
+/* ---------- Medidor (barra de 0 a 10) ---------- */
+.medidor {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) 1fr 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.medidor-pista {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--fondo-suave);
+  overflow: hidden;
+}
+
+.medidor-relleno {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--color, var(--acento)) 65%, white), var(--color, var(--acento)));
+  transform-origin: left;
+  animation: crecer-x var(--dur-lenta) var(--curva-salida) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.medidor-valor {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Ayuda desplegable ("¿Cómo se calcula?") ---------- */
+.ayuda {
+  border-radius: 14px;
+  background: var(--fondo-suave);
+  border: 1px dashed color-mix(in srgb, var(--acento) 35%, var(--borde));
+}
+
+.ayuda summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  font-weight: 650;
+  color: var(--acento-fuerte);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ayuda summary::-webkit-details-marker {
+  display: none;
+}
+
+.ayuda summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.2rem;
+  transition: transform var(--dur-media) var(--curva-salida);
+}
+
+.ayuda[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.ayuda-cuerpo {
+  padding: 0 16px 14px;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+  display: grid;
+  gap: 8px;
+  animation: aparecer-abajo var(--dur-media) var(--curva-salida);
+}
+
+.formula {
+  font-family: ui-monospace, Consolas, monospace;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: var(--tinta);
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+
+/* ---------- Avisos dentro de la página ---------- */
+.aviso {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 0.93rem;
+  animation: aparecer-abajo var(--dur-media) var(--curva-salida);
+}
+
+.aviso .icono {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.aviso-error {
+  background: var(--error-fondo);
+  color: #9e1f33;
+}
+
+.aviso-aviso {
+  background: var(--aviso-fondo);
+  color: #7a4a00;
+}
+
+.aviso-exito {
+  background: var(--exito-fondo);
+  color: #0e6a3e;
+}
+
+.aviso-info {
+  background: var(--acento-suave);
+  color: var(--acento-fuerte);
+}
+
+/* ---------- Entradas escalonadas ---------- */
+/* Cada elemento con .aparece entra un poco después del anterior (usa la variable --i) */
+.aparece {
+  animation: aparecer-arriba var(--dur-lenta) var(--curva-salida) backwards; /* backwards: al terminar no bloquea el transform de :hover */
+  animation-delay: calc(var(--i, 0) * 55ms + 140ms);
+}
+
+/* ---------- Animaciones compartidas ---------- */
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aparecer-arriba {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+@keyframes aparecer-abajo {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes aparecer-pop {
+  0% {
+    transform: scale(0) rotate(-30deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes crecer-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes sacudir {
+  10%,
+  90% {
+    transform: translateX(-2px);
+  }
+  20%,
+  80% {
+    transform: translateX(4px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-7px);
+  }
+  40%,
+  60% {
+    transform: translateX(7px);
+  }
+}
+
+@keyframes brillo-barrido {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes esqueleto {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Movimiento reducido ---------- */
+/* Si el sistema lo pide, se quitan desplazamientos y solo quedan cambios instantáneos */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .girando {
+    animation: girar 1.2s linear infinite !important; /* el indicador de carga sigue girando para comunicar espera */
+  }
+}
+
+/* ---------- Variantes de botón y tablas (compartidas) ---------- */
+.boton-ancho {
+  width: 100%;
+}
+
+.boton-icono {
+  width: 44px;
+  padding: 0;
+}
+
+.tabla-envoltura {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--borde);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #fff;
+}
+
+.tabla th {
+  text-align: left;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tinta-tenue);
+  background: var(--fondo-suave);
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.tabla td {
+  padding: 11px 14px;
+  border-top: 1px solid var(--borde);
+}
+
+.fila-nueva td {
+  animation: fila-destacada 1.6s ease-out;
+}
+
+@keyframes fila-destacada {
+  from {
+    background: var(--acento-suave);
+  }
+}
+
+/* Tonos para elementos que se repiten en lista (cada uno con un color distinto) */
+:root {
+  --tono-0: #7c3aed;
+  --tono-1: #e11d48;
+  --tono-2: #f97316;
+  --tono-3: #16a34a;
+  --tono-4: #0d9488;
+  --tono-5: #c026d3;
+}
+
+/* Elementos que solo se muestran en pantallas angostas */
+.solo-movil {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .solo-movil {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 12px;
+  }
+}
+
+/* En celular los grupos de botones se acomodan en dos columnas para no ocupar media pantalla */
+@media (max-width: 560px) {
+  .segmentos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 18px;
+  }
+
+  .segmento {
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    line-height: 1.25;
+  }
+}
+
+/* ==========================================================================
+   Efectos modernos (luz, 3D, bordes animados). Sin mouse o con movimiento
+   reducido, las variables no se definen y todo queda en su estado normal.
+   ========================================================================== */
+
+/* Ángulo animable para los bordes que giran */
+@property --giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes girar-borde {
+  to {
+    --giro: 360deg;
+  }
+}
+
+/* Luz suave que sigue al cursor dentro de cada tarjeta */
+.tarjeta {
+  background:
+    radial-gradient(520px circle at var(--mx, 50%) var(--my, -60%), color-mix(in srgb, var(--acento) 7%, transparent), transparent 60%),
+    var(--tarjeta);
+}
+
+/* Opciones y piezas: inclinación 3D y brillo bajo el cursor */
+.opcion,
+.pieza {
+  transform-style: preserve-3d;
+  background-image: radial-gradient(240px circle at var(--mx, 50%) var(--my, -80%), color-mix(in srgb, var(--acento-2) 14%, transparent), transparent 65%);
+}
+
+.opcion:hover,
+.pieza:hover {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+}
+
+.opcion.activa {
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-2px) scale(1.015);
+}
+
+/* Borde de colores que gira alrededor de la opción elegida */
+.opcion.activa::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--giro), var(--acento), var(--acento-2), #eab308, var(--acento));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: girar-borde 3.2s linear infinite;
+  pointer-events: none;
+}
+
+/* Botones principales "magnéticos": se acercan un poco al cursor */
+.boton-principal {
+  transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+}
+
+.boton-principal:hover:not(:disabled) {
+  transform: translate(var(--mag-x, 0px), calc(var(--mag-y, 0px) - 2px));
+}
+
+.boton-principal:active:not(:disabled) {
+  transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) scale(0.96);
+}
+
+/* Brillo que recorre los botones principales al pasar el cursor */
+.boton-principal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.boton-principal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--curva-salida);
+}
+
+.boton-principal:hover:not(:disabled)::before {
+  transform: translateX(120%);
+}
+
+/* Palabras de los títulos que entran una por una */
+.palabra {
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 50% 100%;
+  animation: palabra-entra 0.75s var(--curva-salida) both;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+
+@keyframes palabra-entra {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(55%) rotateX(-75deg) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcion.activa::after {
+    animation: none !important;
+  }
+}
